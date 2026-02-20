@@ -1,0 +1,89 @@
+data:
+  #CMAPSS Dataset
+  files:
+    - FD001
+    - FD002
+    - FD003
+    - FD004
+
+  #Randomness and Reproducibility
+  rand_seed: 42
+
+  #Train / Validation Split
+  val_ratio: 0.2
+
+  #RUL Capping
+  max_rul: 125
+
+  #Feature Sizes
+  setting_size: 3
+  sensor_size: 21
+
+  #Rebuild dataset during pipeline run
+  rebuild: False
+
+model:
+  #Windowing
+  window_size: 30
+
+  #Feature Slice Layer
+  feature_slicing:
+    active: True
+
+  #Sensor Selection Gate Layer
+  sensor_selection:
+    active: True
+    regularizer: L1 #l1, l2, l1l2
+    strength: 0.001
+
+  #Recurrent Layer
+  recurrent_layer:
+    active: True
+    type: lstm #rnn, gru, lstm, bilstm
+    size: 32
+
+  #Hidden Dense Layers:
+  dense_layers:
+    amount: 1
+    activation: leaky_relu #elu, gelu, leaky_relu, linear, relu, selu, sigmoid, tanh
+    dropout:
+      active: True
+      rate: 0.2
+
+  #Output
+  output_layer:
+    activation: linear #elu, gelu, leaky_relu, linear, relu, selu, sigmoid, tanh
+
+  #Version
+  version: 1
+
+training:
+  #Training
+  batch_size: 32
+  epochs: 50
+
+  #Optimizer
+  optimizer:
+    type: adam #adadelta, adam, nadam, rmsprop, sgd
+    learning_rate: 0.001
+
+  #Loss Function
+  loss:
+    type: asymmetric_huber # asymmetric_huber, huber, mae, mse
+    alpha: 2.0
+    delta: 5.0
+
+  #Metrics
+  metrics: #mae, mse, rmse, weighted_mae
+    - mae
+    - weighted_mae
+
+  #Early Stopping Callback
+  early_stopping:
+    min_delta: 0.01
+    patience: 10
+    mode: min #auto, min
+
+  #Late-Life Importance
+  weighing:
+    active: True

@@ -1,0 +1,18 @@
+Data from the Commercial Modular Aero-Propulsion System Simulator (C-MAPSS) on Jet Engine Fault Simulation
+
+Instructions:
+1. Download CMAPSSData.zip from https://data.nasa.gov/docs/legacy/CMAPSSData.zip
+2. Place it in data/raw/cmapss/
+3. Run data_pipeline/extract.py
+
+Required Packages:
+1. os (for file administration)
+2. pandas (for efficient handling of data)
+3. pyarrow (for converting raw data files to parquet files)
+4. numpy ()
+5. tensorflow (for constructing and training the ML models)
+6. Microsoft Visual C++ Redistributable (for Tensorflow)
+7. Matplotlib (for visualization of data)
+8. yaml (for configuration file handling)
+9. zipfile (for handling zip files containing initial data)
+10. warnings (for raising warnings to the user)
